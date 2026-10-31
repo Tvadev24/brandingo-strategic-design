@@ -73,6 +73,26 @@ site (put Nginx or a load balancer with HTTPS in front). To host the frontend se
 `VITE_API_URL` in the frontend and add that origin to `CORS_ORIGINS` in the backend. Note that the admin
 session cookie is `SameSite=Strict`, so the API should share the site's domain.
 
+### Deploying to Vercel
+
+`vercel.json` deploys the whole site as one Vercel project: the website is served from
+`frontend/dist` and the Express API runs as a serverless function (`api/index.js`) on the same domain.
+Each build compiles the API, runs `prisma migrate deploy` and the (idempotent) seed, then builds the
+website — see `scripts/vercel-build.sh`.
+
+1. Import the GitHub repository in Vercel. Leave **Root Directory** as the repository root; the
+   build settings come from `vercel.json`.
+2. **Storage → Create Database → Neon (Postgres)** and connect it to the project. This adds
+   `DATABASE_URL` (pooled, used at runtime) and `DATABASE_URL_UNPOOLED` (used for migrations).
+3. **Settings → Environment Variables**: `NODE_ENV=production`, `JWT_SECRET`, `SITE_URL` and
+   `CORS_ORIGINS` (both the site's URL), `SEED_ADMIN_NAME/EMAIL/PASSWORD` for the first admin, the
+   `CLOUDINARY_*` keys and optionally `SMTP_*`.
+4. Deploy (or redeploy after adding variables).
+
+The function's disk is read-only, so **Cloudinary is required on Vercel**: images and résumés are
+stored there (résumés as private, authenticated files that only admins can download through the API).
+Without it, uploads and job applications return a "not configured" message.
+
 ## Content you must fill in (nothing is invented)
 
 The site deliberately ships **without** made-up facts. Before launch, in **Admin → Website content**:

@@ -1,12 +1,11 @@
 import type { Request, Response } from 'express';
 import type { Prisma } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import fs from 'node:fs';
 import { prisma } from '../config/prisma.js';
 import { applicationOmit, publicSelect } from '../models/index.js';
 import { assertImageSignature } from '../middleware/upload.js';
 import { getAllSettings, saveSetting } from '../services/settings.service.js';
-import { deleteResume, resumePath, storeImage } from '../services/storage.service.js';
+import { deleteResume, readResume, storeImage } from '../services/storage.service.js';
 import { HttpError, badRequest, notFound } from '../utils/http-error.js';
 import { getPagination, paginated, queryString } from '../utils/pagination.js';
 import { SETTING_KEYS, settingSchemas, type SettingKey } from '../validators/admin.validators.js';
@@ -194,8 +193,8 @@ export async function downloadResume(req: Request, res: Response) {
     select: { resumeKey: true, resumeFileName: true, resumeMimeType: true },
   });
   if (!app) throw notFound('Application');
-  const file = resumePath(app.resumeKey);
-  if (!fs.existsSync(file)) throw notFound('Résumé file');
+  const data = await readResume(app.resumeKey);
+  if (!data) throw notFound('Résumé file');
 
   const inline = req.query.inline === '1' && app.resumeMimeType === 'application/pdf';
   const safeName = app.resumeFileName.replace(/[^\w.\- ]/g, '_');
@@ -203,7 +202,7 @@ export async function downloadResume(req: Request, res: Response) {
   res.setHeader('Content-Disposition', `${inline ? 'inline' : 'attachment'}; filename="${safeName}"`);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 'private, no-store');
-  fs.createReadStream(file).pipe(res);
+  res.send(data);
 }
 
 // ─── Subscribers ─────────────────────────────────────────────────────────────
