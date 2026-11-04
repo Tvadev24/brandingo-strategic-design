@@ -18,13 +18,14 @@ export function VortexRing({
   animated = true,
 }: {
   className?: string;
-  tone?: 'brand' | 'light' | 'muted';
+  tone?: 'brand' | 'light' | 'muted' | 'current';
   animated?: boolean;
 }) {
   const palette = {
     brand: ['#321064', '#1677FF', '#25C58A'],
     light: ['rgba(255,255,255,0.9)', '#5CA8FF', '#3EE0A6'],
     muted: ['rgba(50,16,100,0.14)', 'rgba(22,119,255,0.16)', 'rgba(37,197,138,0.18)'],
+    current: ['currentColor', 'currentColor', 'currentColor'],
   }[tone];
 
   const rings: RingSpec[] = [

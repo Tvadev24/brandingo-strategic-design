@@ -6,6 +6,7 @@ import { DEFAULT_INTRO } from '@/data/company';
 import { ApiError, api } from '@/services/api';
 import type { SocialKey } from '@/types';
 import { cn } from '@/utils/cn';
+import { VortexRing } from '../ui/VortexRing';
 import { Logo } from './Navbar';
 
 const SOCIAL_ICONS: Record<SocialKey, { icon: LucideIcon; label: string }> = {
@@ -101,8 +102,22 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-night text-white">
-      <div className="container-site pt-14 pb-8">
+    <footer className="relative overflow-hidden bg-night text-white">
+      {/* Background brand watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-16 sm:bottom-20 z-0 flex items-center justify-center overflow-hidden"
+      >
+        <div className="flex items-center font-display font-black tracking-[0.06em] text-[15vw] uppercase leading-none text-white/[0.05] whitespace-nowrap">
+          <span>V</span>
+          <span className="inline-flex items-center justify-center mx-[0.03em] -translate-y-[0.02em] shrink-0">
+            <VortexRing tone="current" animated={false} className="size-[0.76em]" />
+          </span>
+          <span>RTEXX</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 container-site pt-14 pb-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo light />
