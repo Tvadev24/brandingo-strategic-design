@@ -11,9 +11,9 @@
 @theme {
   --color-primary: #321064;
   --color-primary-600: #2a0d55;
-  --color-deep: #1b083a;
-  --color-night: #090714;
-  --color-night-2: #120d24;
+  --color-deep: #0b0b0f;
+  --color-night: #050507;
+  --color-night-2: #111116;
   --color-electric: #1677ff;
   --color-cyan: #00c6d7;
   --color-mint: #25c58a;
@@ -178,25 +178,49 @@
   }
 }
 
-/* ─── Dark theme ──────────────────────────────────────────────────────────────
-   The light palette is redefined for the public site's wrapper. Sections that are
-   already dark (deep / night backgrounds) keep their own colours. */
+/* ─── Dark / Black theme ──────────────────────────────────────────────────────
+   Obsidian black canvas with crisp white typography and hairline borders.
+   Sections with `.section-white` intentionally flip back to crisp white. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --color-ink: #ecebf6;
-  --color-body: #c3c1d6;
-  --color-muted: #a09eb6;
-  --color-surface: #13101f;
-  --color-line: #29253c;
-  --color-lilac: #241b42;
-  --color-primary: #7b5cff;
-  --shadow-lift: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --color-ink: #f4f4f6;
+  --color-body: #c4c4cf;
+  --color-muted: #8e8e9e;
+  --color-surface: #0c0c10;
+  --color-line: #22222a;
+  --color-lilac: #181822;
+  --color-primary: #3b82f6;
+  --shadow-lift: 0 12px 32px -10px rgb(0 0 0 / 0.75);
 }
-html[data-site-theme='dark'] body { background: #0b0918; }
+html[data-site-theme='dark'] body { background: #050507; }
 
-/* Plain white surfaces become the dark canvas. Anything meant to stay white uses bg-[#fff]. */
-[data-theme='dark'] .bg-white { background-color: #0b0918; }
-[data-theme='dark'] .bg-white\/95 { background-color: rgb(11 9 24 / 0.95); }
-[data-theme='dark'] .bg-white\/90 { background-color: rgb(19 16 31 / 0.9); }
-[data-theme='dark'] .bg-white\/85 { background-color: rgb(19 16 31 / 0.85); }
+/* Plain white surfaces become the obsidian black canvas. Anything meant to stay white uses bg-[#fff] or .section-white. */
+[data-theme='dark'] .bg-white { background-color: #050507; }
+[data-theme='dark'] .bg-white\/95 { background-color: rgb(5 5 7 / 0.94); }
+[data-theme='dark'] .bg-white\/90 { background-color: rgb(14 14 18 / 0.92); }
+[data-theme='dark'] .bg-white\/85 { background-color: rgb(14 14 18 / 0.85); }
 [data-theme='dark'] .prose-vx { --tw-prose-headings: var(--color-ink); --tw-prose-bold: var(--color-ink); --tw-prose-quotes: var(--color-ink); --tw-prose-hr: var(--color-line); }
+
+/* Crisp white contrast portions within the black theme */
+.section-white {
+  background-color: #ffffff;
+  color: #09090b;
+  --color-ink: #09090b;
+  --color-body: #3f3f46;
+  --color-muted: #52525b;
+  --color-surface: #f4f4f6;
+  --color-line: #e4e4e7;
+  --color-lilac: #f0f2f7;
+  --color-primary: #09090b;
+  --shadow-lift: 0 10px 30px -10px rgb(0 0 0 / 0.12);
+}
+[data-theme='dark'] .section-white,
+[data-theme='dark'] .section-white .bg-white {
+  background-color: #ffffff;
+}
+[data-theme='dark'] .section-white .bg-surface {
+  background-color: #f4f4f6;
+}
+[data-theme='dark'] .section-white .bg-white\/90 {
+  background-color: rgb(255 255 255 / 0.9);
+}

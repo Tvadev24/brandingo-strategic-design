@@ -102,7 +102,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-night text-white">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
       {/* Background brand watermark */}
       <div
         aria-hidden="true"

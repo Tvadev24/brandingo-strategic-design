@@ -29,7 +29,7 @@ export function IndustryTile({ industry }: { industry: Industry; className?: str
 
 export function IndustriesShowcase() {
   return (
-    <section className="section bg-white">
+    <section className="section section-white">
       <div className="container-site">
         <SectionHeader
           eyebrow="Industries"
@@ -86,7 +86,7 @@ export function IndustryBanner({ title, text, action, image = images.earthNetwor
   return (
     <section className="relative overflow-hidden bg-deep py-20 md:py-28">
       <SmartImage src={image} alt="" sizes="100vw" wrapperClassName="absolute! inset-0 bg-deep!" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1b083a] via-[#1b083a]/85 to-[#1c1d7a]/40" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050507] via-[#050507]/85 to-[#0b0b12]/40" aria-hidden />
       <div className="container-site relative text-white">
         <div className="max-w-3xl">
         <h2 className="font-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">

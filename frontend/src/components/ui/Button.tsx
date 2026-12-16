@@ -12,7 +12,7 @@ const base =
 const variants: Record<Variant, string> = {
   primary: 'btn-sheen bg-primary text-white hover:bg-deep',
   secondary: 'border border-ink/20 bg-white text-ink hover:border-ink/50',
-  light: 'bg-[#fff] text-deep hover:bg-[#ece8f6]',
+  light: 'bg-[#fff] text-deep hover:bg-zinc-200',
   'outline-light': 'border border-white/25 text-white hover:border-white/60 hover:bg-white/5',
   ghost: 'text-ink hover:bg-ink/5',
   danger: 'bg-red-600 text-white hover:bg-red-700',

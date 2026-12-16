@@ -18,7 +18,7 @@ export function CtaBand({
   secondary = { label: 'Contact Our Team', to: '/contact' },
 }: CtaBandProps) {
   return (
-    <section className="section bg-white">
+    <section className="section section-white">
       <div className="container-site">
         <Reveal>
           <div className="group relative overflow-hidden rounded-xl bg-deep px-6 py-12 sm:px-10 md:py-16 lg:px-14">

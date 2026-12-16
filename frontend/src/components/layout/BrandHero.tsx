@@ -65,11 +65,11 @@ export function BrandHero({ crumbs, stripTitle, title, titleAccent, description,
 
   return (
     <section className="relative bg-white pt-18">
-      {/* navy strip under the header */}
-      <div className="bg-[#0c0629]">
+      {/* obsidian strip under the header */}
+      <div className="border-b border-white/10 bg-[#08080b]">
         <div className="container-site flex items-center justify-between gap-6 py-4">
           <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease }} className="min-w-0">
-            <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[#5ca8ff]">
+            <nav aria-label="Breadcrumb" className="text-sm font-semibold text-cyan">
               {crumbs.map((c, i) => (
                 <Fragment key={c.label}>
                   {i > 0 && <span className="mx-1.5 text-white/40">/</span>}
@@ -87,7 +87,7 @@ export function BrandHero({ crumbs, stripTitle, title, titleAccent, description,
           </motion.div>
           <Link
             to="/contact"
-            className="hidden h-11 shrink-0 items-center gap-2 rounded-md border border-cyan px-5 text-sm font-semibold text-cyan transition-colors duration-300 hover:bg-cyan hover:text-[#0c0629] sm:inline-flex"
+            className="hidden h-11 shrink-0 items-center gap-2 rounded-md border border-white/25 px-5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#050507] sm:inline-flex"
           >
             <MessageSquareText className="size-4" aria-hidden />
             Let’s Talk
@@ -99,22 +99,21 @@ export function BrandHero({ crumbs, stripTitle, title, titleAccent, description,
       <div
         ref={stage}
         className={cn(
-          'relative overflow-hidden bg-[#1d2470]',
+          'relative overflow-hidden bg-[#050507]',
           large ? 'h-[78vh] max-h-[760px] min-h-[540px]' : 'h-[62vh] max-h-[600px] min-h-[460px]',
         )}
       >
         <motion.div className="absolute inset-0" style={{ y: photoY }} initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }}>
-          <SmartImage src={image} alt={imageAlt} priority sizes="100vw" wrapperClassName="size-full bg-[#1d2470]!" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
+          <SmartImage src={image} alt={imageAlt} priority sizes="100vw" wrapperClassName="size-full bg-[#050507]!" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
         </motion.div>
 
-        {/* indigo wash over the left half only, so the photo keeps its daylight colours on the right;
-            on small screens it covers everything so the text stays legible */}
-        <div className="absolute inset-0 bg-[#1c1d7a]/70 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(26_24_112/0.94)_0%,rgb(36_40_160/0.78)_34%,rgb(40_48_170/0.35)_56%,transparent_72%)]" />
+        {/* dark obsidian wash over the left half, keeping the photograph legible */}
+        <div className="absolute inset-0 bg-[#050507]/75 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(5_5_7/0.96)_0%,rgb(9_9_13/0.82)_38%,rgb(12_12_18/0.40)_62%,transparent_78%)]" />
         <motion.div className="absolute inset-y-[-10%] left-0 w-full lg:w-[62%]" style={{ y: latticeY }}>
-          <HexLattice className="hero-lattice size-full text-[#9fdcff]/45 [mask-image:linear-gradient(90deg,black_35%,transparent_95%)]" />
+          <HexLattice className="hero-lattice size-full text-white/20 [mask-image:linear-gradient(90deg,black_35%,transparent_95%)]" />
         </motion.div>
-        {/* cyan light band */}
-        <div className="hero-streak pointer-events-none absolute inset-x-0 top-[66%] h-20 -skew-y-3 bg-gradient-to-r from-cyan/0 via-cyan/40 to-cyan/0 mix-blend-screen blur-[2px]" />
+        {/* subtle cyan light band */}
+        <div className="hero-streak pointer-events-none absolute inset-x-0 top-[66%] h-20 -skew-y-3 bg-gradient-to-r from-cyan/0 via-cyan/25 to-cyan/0 mix-blend-screen blur-[2px]" />
 
         <div className={cn('container-site relative flex h-full flex-col justify-center', children && 'pb-16')}>
           <h1
@@ -127,7 +126,7 @@ export function BrandHero({ crumbs, stripTitle, title, titleAccent, description,
             {titleAccent && (
               <>
                 <br />
-                <SplitWords text={titleAccent} delay={0.5} immediate wordClassName="text-[#9fd6ff]" />
+                <SplitWords text={titleAccent} delay={0.5} immediate wordClassName="text-zinc-400" />
               </>
             )}
           </h1>

@@ -2,19 +2,19 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 
 export type Theme = 'light' | 'dark';
 
-const KEY = 'vx-theme';
+const KEY = 'vx-theme-v2';
 
 function initialTheme(): Theme {
   try {
     const saved = localStorage.getItem(KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    // storage blocked: fall through to the system preference
+    // storage blocked: fall through to the default black theme
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: 'light', toggle: () => {} });
+const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: 'dark', toggle: () => {} });
 
 /**
  * Light/dark theme for the public site. The admin panel sits outside this provider, so it

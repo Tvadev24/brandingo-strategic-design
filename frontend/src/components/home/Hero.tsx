@@ -35,8 +35,8 @@ export function Hero() {
         </>
       }
     >
-      {/* card overlapping the bottom of the photograph */}
-      <Stagger as="ul" className="grid overflow-hidden rounded-xl bg-white shadow-[0_24px_60px_-24px_rgb(23_21_37/0.35)] ring-1 ring-line md:grid-cols-3">
+      {/* crisp white card overlapping the bottom of the dark hero */}
+      <Stagger as="ul" className="section-white grid overflow-hidden rounded-xl bg-white shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)] ring-1 ring-line md:grid-cols-3">
         {PROMISES.map(({ icon: Icon, title, text, to }) => (
           <motion.li key={title} variants={staggerItem} className="border-line not-last:border-b md:not-last:border-r md:not-last:border-b-0">
             <Link to={to} className="group flex h-full items-start gap-4 p-6 transition-colors duration-300 hover:bg-surface md:p-7">

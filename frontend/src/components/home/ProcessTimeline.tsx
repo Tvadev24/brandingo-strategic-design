@@ -30,7 +30,7 @@ export function ProcessTimeline() {
   }, []);
 
   return (
-    <section ref={section} className="section bg-white">
+    <section ref={section} className="section section-white">
       <div className="container-site">
         <SectionHeader
           eyebrow="How we work"

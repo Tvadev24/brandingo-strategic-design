@@ -47,7 +47,7 @@ export function ServiceImageCard({ service }: { service: ServiceCard }) {
       >
         <div className="relative">
           <SmartImage src={service.image ?? images.codeDesk} alt="" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" wrapperClassName="aspect-[16/10]" className="group-hover:scale-[1.06]" />
-          <span className="absolute bottom-0 left-6 flex size-11 translate-y-1/2 items-center justify-center rounded-lg bg-primary text-white shadow-lift ring-4 ring-white transition-transform duration-500 group-hover:translate-y-[35%] dark:ring-[#0b0918]">
+          <span className="absolute bottom-0 left-6 flex size-11 translate-y-1/2 items-center justify-center rounded-lg bg-primary text-white shadow-lift ring-4 ring-white transition-transform duration-500 group-hover:translate-y-[35%] dark:ring-[#050507]">
             <ServiceIcon name={service.icon} className="size-5" aria-hidden />
           </span>
         </div>
@@ -88,7 +88,7 @@ export function ServicesIndex({ limit }: { limit?: number }) {
 
 export function ServicesSection() {
   return (
-    <section className="section bg-surface" id="services">
+    <section className="section section-white" id="services">
       <div className="container-site">
         <SectionHeader
           eyebrow="Our services"
