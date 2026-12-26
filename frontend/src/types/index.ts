@@ -122,6 +122,7 @@ export interface CompanySettings {
   address: string | null;
   businessHours: string | null;
   mapQuery: string | null;
+  mapUrl: string | null;
   foundedYear: number | null;
 }
 

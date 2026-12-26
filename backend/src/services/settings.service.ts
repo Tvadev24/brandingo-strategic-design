@@ -5,15 +5,16 @@ import { SETTING_KEYS, type SettingKey } from '../validators/admin.validators.js
 /** Defaults contain no invented facts: unknown company details stay empty until an admin fills them in. */
 export const SETTING_DEFAULTS: Record<SettingKey, unknown> = {
   company: {
-    legalName: 'VORTEXX TECHNOLOGY',
+    legalName: 'Brandingo Strategic Design',
     tagline: 'Innovating Today. Engineering Tomorrow.',
-    email: null,
+    email: 'inquiry@brandingostrategicdesign.com',
     careersEmail: null,
-    phone: null,
+    phone: '+91 99799 92804',
     whatsapp: null,
-    address: null,
+    address: '612, Emporis By Poddar Realty Group,\nbeside Decathlon Road, Motera,\nAhmedabad, Gujarat 380005',
     businessHours: null,
-    mapQuery: null,
+    mapQuery: 'BRANDINGO STRATEGIC DESIGN, 612, Emporis By Poddar Realty Group, beside Decathlon Road, Motera, Ahmedabad, Gujarat 380005',
+    mapUrl: 'https://maps.app.goo.gl/tiUj12eWUDrgbPGX8',
     foundedYear: null,
   },
   socials: { linkedin: null, instagram: null, facebook: null, x: null, github: null, youtube: null },

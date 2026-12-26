@@ -30,7 +30,7 @@ export async function submitContact(req: Request, res: Response) {
       }),
     sendMail({
       to: data.email,
-      subject: 'Thanks for contacting VORTEXX TECHNOLOGY',
+      subject: 'Thanks for contacting Brandingo Strategic Design',
       html: mailTemplates.inquiryConfirmation(data.fullName),
     }),
   ]);
@@ -115,6 +115,6 @@ export async function subscribe(req: Request, res: Response) {
   const existing = await prisma.subscriber.findUnique({ where: { email } });
   if (existing?.isActive) return res.json({ message: 'You are already subscribed. Thank you!' });
   await prisma.subscriber.upsert({ where: { email }, create: { email }, update: { isActive: true } });
-  await sendMail({ to: email, subject: 'Welcome to VORTEXX insights', html: mailTemplates.newsletterWelcome() });
+  await sendMail({ to: email, subject: 'Welcome to Brandingo insights', html: mailTemplates.newsletterWelcome() });
   res.status(201).json({ message: 'Thanks for subscribing!' });
 }

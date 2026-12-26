@@ -87,7 +87,7 @@ const STATUS_TONES: Record<string, string> = {
   REVIEWING: 'bg-amber-100 text-amber-800',
   SHORTLISTED: 'bg-violet-100 text-violet-800',
   INTERVIEW: 'bg-violet-100 text-violet-800',
-  OFFERED: 'bg-cyan/15 text-[#007c87]',
+  OFFERED: 'bg-accent/15 text-[#b34200]',
   RESPONDED: 'bg-mint/15 text-[#0f7a52]',
   HIRED: 'bg-mint/15 text-[#0f7a52]',
   PUBLISHED: 'bg-mint/15 text-[#0f7a52]',

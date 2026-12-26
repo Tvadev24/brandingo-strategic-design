@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { AlertCircle, CheckCircle2, Inbox, RefreshCw } from 'lucide-react';
 import { cn } from '@/utils/cn';
-import { VortexRing } from './VortexRing';
+import { BrandRing } from './BrandRing';
 
 export function Alert({ tone, title, children, className }: { tone: 'success' | 'error' | 'info'; title?: string; children?: ReactNode; className?: string }) {
   const styles = {
     success: 'border-mint/30 bg-mint/10 text-[#0f5c40]',
     error: 'border-red-200 bg-red-50 text-red-800',
-    info: 'border-electric/20 bg-electric/5 text-[#0b3f8a]',
+    info: 'border-electric/20 bg-electric/5 text-[#014a69]',
   }[tone];
   const Icon = tone === 'success' ? CheckCircle2 : AlertCircle;
   return (
@@ -24,7 +24,7 @@ export function Alert({ tone, title, children, className }: { tone: 'success' | 
 export function Spinner({ className, label = 'Loading' }: { className?: string; label?: string }) {
   return (
     <div role="status" className={cn('flex items-center justify-center', className)}>
-      <VortexRing className="size-12" />
+      <BrandRing className="size-12" />
       <span className="sr-only">{label}</span>
     </div>
   );

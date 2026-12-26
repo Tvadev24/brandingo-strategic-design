@@ -82,6 +82,7 @@ export default function SettingsPage() {
             <Input label="Founded year" type="number" value={form.company.foundedYear ?? ''} onChange={setCompany('foundedYear')} error={ce.foundedYear} />
             <Textarea label="Office address" rows={3} wrapperClassName="sm:col-span-2" value={form.company.address ?? ''} onChange={setCompany('address')} error={ce.address} />
             <Input label="Google Maps search" wrapperClassName="sm:col-span-2" value={form.company.mapQuery ?? ''} onChange={setCompany('mapQuery')} error={ce.mapQuery} hint="Place name or address used for the embedded map. Defaults to the office address." />
+            <Input label="Google Maps link" type="url" wrapperClassName="sm:col-span-2" value={form.company.mapUrl ?? ''} onChange={setCompany('mapUrl')} error={ce.mapUrl} hint="Opened by the “Get directions” button. Falls back to a search for the map query." />
           </div>
         </Section>
 

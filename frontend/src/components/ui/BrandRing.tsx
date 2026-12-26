@@ -9,10 +9,11 @@ interface RingSpec {
 }
 
 /**
- * The signature graphic, derived from the "O" in the VORTEXX logo: three concentric rings of
- * rounded dashes (violet, blue, green) that rotate slowly in alternating directions.
+ * Decorative ring graphic: three concentric rings of rounded dashes that rotate slowly in
+ * alternating directions. Colours are the legacy violet/blue/green set, not yet re-derived
+ * from the Brandingo logo (navy #004563 + orange #ff5e00).
  */
-export function VortexRing({
+export function BrandRing({
   className,
   tone = 'brand',
   animated = true,
@@ -22,9 +23,9 @@ export function VortexRing({
   animated?: boolean;
 }) {
   const palette = {
-    brand: ['#321064', '#1677FF', '#25C58A'],
-    light: ['rgba(255,255,255,0.9)', '#5CA8FF', '#3EE0A6'],
-    muted: ['rgba(50,16,100,0.14)', 'rgba(22,119,255,0.16)', 'rgba(37,197,138,0.18)'],
+    brand: ['#004563', '#ff5e00', '#0a7aa8'],
+    light: ['rgba(255,255,255,0.92)', '#ff8a3d', '#6fc5e6'],
+    muted: ['rgba(0,69,99,0.16)', 'rgba(255,94,0,0.18)', 'rgba(10,122,168,0.18)'],
     current: ['currentColor', 'currentColor', 'currentColor'],
   }[tone];
 

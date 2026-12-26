@@ -25,7 +25,7 @@ import { SmartImage } from '../ui/SmartImage';
 // Same order as VALUES
 const VALUE_ICONS: LucideIcon[] = [Gem, Users, Award, Handshake, Headset, ChartColumnIncreasing];
 
-const gradientText = 'bg-gradient-to-r from-[#5b21b6] via-[#6d3df0] to-electric bg-clip-text text-transparent';
+const gradientText = 'bg-gradient-to-r from-[#005b80] via-[#0a7aa8] to-electric bg-clip-text text-transparent';
 
 /* ─── Scene: city photo, glowing globe, glass icons and a laptop with the logo ─────────────── */
 
@@ -41,18 +41,18 @@ function Globe({ className }: { className?: string }) {
     <svg viewBox="0 0 240 240" className={className} aria-hidden>
       <defs>
         <radialGradient id="globe-fill" cx="42%" cy="36%" r="70%">
-          <stop offset="0%" stopColor="#d6f4ff" stopOpacity="0.95" />
-          <stop offset="35%" stopColor="#5fb4ff" stopOpacity="0.75" />
-          <stop offset="75%" stopColor="#1f5fe0" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#0b2a8a" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="#ddf2fa" stopOpacity="0.95" />
+          <stop offset="35%" stopColor="#63bcdb" stopOpacity="0.75" />
+          <stop offset="75%" stopColor="#0a6c96" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#003a52" stopOpacity="0.35" />
         </radialGradient>
         <radialGradient id="globe-halo">
-          <stop offset="55%" stopColor="#4fa3ff" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#4fa3ff" stopOpacity="0" />
+          <stop offset="55%" stopColor="#4eb0d4" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#4eb0d4" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="orbit" x1="0" x2="1">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="50%" stopColor="#bfe6ff" stopOpacity="0.95" />
+          <stop offset="50%" stopColor="#c9e8f3" stopOpacity="0.95" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0.1" />
         </linearGradient>
         <clipPath id="globe-clip">
@@ -61,9 +61,9 @@ function Globe({ className }: { className?: string }) {
       </defs>
 
       <circle cx="120" cy="120" r="112" fill="url(#globe-halo)" />
-      <circle cx="120" cy="120" r={R} fill="url(#globe-fill)" stroke="#bfe6ff" strokeOpacity="0.8" strokeWidth="1" />
+      <circle cx="120" cy="120" r={R} fill="url(#globe-fill)" stroke="#c9e8f3" strokeOpacity="0.8" strokeWidth="1" />
 
-      <g clipPath="url(#globe-clip)" fill="none" stroke="#e6f6ff" strokeOpacity="0.45" strokeWidth="0.7">
+      <g clipPath="url(#globe-clip)" fill="none" stroke="#e8f5fa" strokeOpacity="0.45" strokeWidth="0.7">
         {lats.map((lat) => {
           const rad = (lat * Math.PI) / 180;
           const rx = R * Math.cos(rad);
@@ -93,7 +93,7 @@ function Globe({ className }: { className?: string }) {
           </circle>
         )}
       </g>
-      <ellipse cx="120" cy="120" rx="100" ry="20" transform="rotate(14 120 120)" fill="none" stroke="#bfe6ff" strokeOpacity="0.35" strokeWidth="0.8" />
+      <ellipse cx="120" cy="120" rx="100" ry="20" transform="rotate(14 120 120)" fill="none" stroke="#c9e8f3" strokeOpacity="0.35" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -109,7 +109,7 @@ function GlassIcon({ icon: Icon, className, delay }: { icon: LucideIcon; classNa
       transition={{ duration: 0.8, ease, delay: 0.4 + delay * 0.12 }}
     >
       <div
-        className="animate-float flex size-12 items-center justify-center rounded-2xl border border-white/45 bg-gradient-to-br from-white/35 via-[#8fb8ff]/20 to-[#3b6cff]/25 text-white shadow-[0_14px_30px_-10px_rgb(4_18_70/0.7),inset_0_1px_0_rgb(255_255_255/0.5)] backdrop-blur-md sm:size-16"
+        className="animate-float flex size-12 items-center justify-center rounded-2xl border border-white/45 bg-gradient-to-br from-white/35 via-[#9ed0e2]/20 to-[#2b8fb8]/25 text-white shadow-[0_14px_30px_-10px_rgb(4_18_70/0.7),inset_0_1px_0_rgb(255_255_255/0.5)] backdrop-blur-md sm:size-16"
         style={{ animationDelay: `${-delay * 1.5}s` }}
       >
         <Icon className="size-6 drop-shadow-[0_0_6px_rgb(160_210_255/0.9)] sm:size-8" strokeWidth={2.2} aria-hidden />
@@ -128,18 +128,18 @@ function MissionScene() {
       transition={{ duration: 1.1, ease }}
     >
       {/* violet rim that follows the curved edge */}
-      <div aria-hidden className="scene-shape absolute inset-0 -translate-x-3 bg-gradient-to-b from-[#7c3aed] via-[#5b21b6] to-[#3b82f6]/0" />
-      <div className="scene-shape absolute inset-0 overflow-hidden bg-[#071233]">
-        <SmartImage src={images.citySkyline} alt="" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="absolute! inset-0 bg-[#071233]!" className="object-[50%_70%]" />
+      <div aria-hidden className="scene-shape absolute inset-0 -translate-x-3 bg-gradient-to-b from-[#0a7aa8] via-[#005b80] to-[#2b9ac8]/0" />
+      <div className="scene-shape absolute inset-0 overflow-hidden bg-[#03222f]">
+        <SmartImage src={images.citySkyline} alt="" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="absolute! inset-0 bg-[#03222f]!" className="object-[50%_70%]" />
         {/* night-blue grade over the photograph */}
-        <div className="absolute inset-0 bg-[#0a2a8f] mix-blend-color" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#06103a]/85 via-[#0b2a8a]/45 to-[#06103a]/70" />
+        <div className="absolute inset-0 bg-[#003a52] mix-blend-color" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#02202d]/85 via-[#003a52]/45 to-[#02202d]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_28%,rgb(80_160_255/0.45),transparent_45%)]" />
         <Globe className="absolute top-[3%] right-[2%] w-[56%] overflow-visible" />
         {/* workspace: laptop showing the logo, a plant and the desk, cut out from the brand visual */}
         <img
           src="/images/about-workspace.webp"
-          alt="Laptop showing the VORTEXX TECHNOLOGY logo on a desk beside a plant"
+          alt="Laptop showing the Brandingo Strategic Design logo on a desk beside a plant"
           width={1584}
           height={760}
           loading="lazy"
@@ -167,13 +167,13 @@ export function MissionValues() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#f8f7fd] pb-20 dark:bg-[#0b0918] md:pb-28">
+    <section className="relative overflow-hidden bg-[#f4f9fb] pb-20 dark:bg-[#03151d] md:pb-28">
       {/* background shapes */}
       <div aria-hidden className="pointer-events-none absolute inset-0 dark:opacity-15">
-        <div className="absolute -top-40 -left-40 size-[460px] rounded-full bg-[#ece6fb]/80 blur-2xl" />
-        <div className="absolute top-[52%] -left-56 size-[520px] rounded-full border-[70px] border-[#cfe0ff]/50" />
-        <div className="absolute -right-32 -bottom-32 size-[380px] rounded-full bg-[#e4dcfb]/80 blur-2xl" />
-        <div className="absolute top-[45%] right-[20%] size-[420px] rounded-full bg-[#ece6fb]/60 blur-3xl" />
+        <div className="absolute -top-40 -left-40 size-[460px] rounded-full bg-[#e3eff4]/80 blur-2xl" />
+        <div className="absolute top-[52%] -left-56 size-[520px] rounded-full border-[70px] border-[#d2e9f2]/50" />
+        <div className="absolute -right-32 -bottom-32 size-[380px] rounded-full bg-[#d9ebf2]/80 blur-2xl" />
+        <div className="absolute top-[45%] right-[20%] size-[420px] rounded-full bg-[#e3eff4]/60 blur-3xl" />
       </div>
 
       {/* Mission & vision */}
@@ -189,7 +189,7 @@ export function MissionValues() {
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-body">
-                At VORTEXX TECHNOLOGY, we are committed to delivering innovative and scalable technology solutions that empower businesses to
+                At Brandingo Strategic Design, we are committed to delivering innovative and scalable technology solutions that empower businesses to
                 grow, innovate and lead in the digital era.
               </p>
             </Reveal>
@@ -201,7 +201,7 @@ export function MissionValues() {
                   variants={staggerItem}
                   className="group relative flex gap-3 rounded-2xl border border-white bg-white/90 dark:border-line p-4 pb-10 shadow-[0_18px_40px_-20px_rgb(50_16_100/0.35)] backdrop-blur transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_26px_50px_-20px_rgb(50_16_100/0.45)] sm:p-5 sm:pb-11"
                 >
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#efe9ff] to-[#ddd3fb] text-[#3b1a8a] dark:from-[#2a1d55] dark:to-[#1d1540] dark:text-[#c4b5fd] transition-colors duration-500 group-hover:from-[#5b21b6] group-hover:to-electric group-hover:text-white xl:size-14">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#e8f3f7] to-[#cce2ec] text-[#004563] dark:from-[#0a2c3c] dark:to-[#072330] dark:text-[#a8d2e3] transition-colors duration-500 group-hover:from-primary group-hover:to-accent group-hover:text-white xl:size-14">
                     <Icon className="size-6 xl:size-7" strokeWidth={2.2} aria-hidden />
                   </span>
                   <div>
@@ -210,7 +210,7 @@ export function MissionValues() {
                   </div>
                   <span
                     aria-hidden
-                    className="absolute right-4 bottom-4 flex size-7 items-center justify-center rounded-full bg-[#2a0f6b] text-white dark:bg-[#7b5cff] transition-transform duration-500 group-hover:translate-x-1"
+                    className="absolute right-4 bottom-4 flex size-7 items-center justify-center rounded-full bg-[#00354d] text-white dark:bg-[#3a9ec7] transition-transform duration-500 group-hover:translate-x-1"
                   >
                     <ArrowRight className="size-4" strokeWidth={2.5} />
                   </span>
@@ -249,13 +249,13 @@ export function MissionValues() {
               >
                 <span
                   className={cn(
-                    'flex size-16 items-center justify-center rounded-full bg-gradient-to-br transition-colors duration-500 group-hover:from-[#5b21b6] group-hover:to-electric group-hover:text-white',
-                    blue ? 'from-[#e3efff] to-[#d4e4ff] text-[#1d5fe0] dark:from-[#14244d] dark:to-[#0f1b3a] dark:text-[#7fb2ff]' : 'from-[#f1ebff] to-[#e2d8fb] text-[#4c1d95] dark:from-[#2a1d55] dark:to-[#1d1540] dark:text-[#c4b5fd]',
+                    'flex size-16 items-center justify-center rounded-full bg-gradient-to-br transition-colors duration-500 group-hover:from-primary group-hover:to-accent group-hover:text-white',
+                    blue ? 'from-[#e4f2f7] to-[#d8ecf4] text-[#0a6c96] dark:from-[#0a3347] dark:to-[#062837] dark:text-[#8ec8de]' : 'from-[#eaf4f8] to-[#d6e9f1] text-[#00354d] dark:from-[#0a2c3c] dark:to-[#072330] dark:text-[#a8d2e3]',
                   )}
                 >
                   <Icon className="size-8 transition-transform duration-500 group-hover:scale-110" strokeWidth={2} fill="currentColor" fillOpacity={0.18} aria-hidden />
                 </span>
-                <h3 className="mt-4 font-display text-base font-bold text-[#2a0f6b] sm:text-[17px] dark:text-[#c4b5fd]">{v.title}</h3>
+                <h3 className="mt-4 font-display text-base font-bold text-[#00354d] sm:text-[17px] dark:text-[#a8d2e3]">{v.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-body">{v.description}</p>
               </motion.li>
             );

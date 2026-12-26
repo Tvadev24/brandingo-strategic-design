@@ -13,7 +13,7 @@ export function WhyChoose() {
       <div className="container-site">
         <SectionHeader
           eyebrow="Why choose us"
-          title="Why businesses work with VORTEXX"
+          title="Why businesses work with Brandingo"
           description="Good software comes from consistent habits. These are the standards we apply to every project."
           dark
         />
@@ -22,7 +22,7 @@ export function WhyChoose() {
             const Icon = ICONS[i] ?? ShieldCheck;
             return (
               <motion.li key={item.title} variants={staggerItem} className="bg-deep p-6">
-                <Icon className="size-5 text-cyan" aria-hidden />
+                <Icon className="size-5 text-accent" aria-hidden />
                 <h3 className="mt-4 font-display font-semibold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/65">{item.description}</p>
               </motion.li>

@@ -87,7 +87,7 @@ export function Testimonials() {
               {t.rating && (
                 <div className="mb-6 flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: t.rating }, (_, k) => (
-                    <Star key={k} className="size-4 fill-[#F5B544] text-[#F5B544]" aria-hidden />
+                    <Star key={k} className="size-4 fill-[#ff8a3d] text-[#ff8a3d]" aria-hidden />
                   ))}
                 </div>
               )}

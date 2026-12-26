@@ -21,9 +21,9 @@ export function ServiceTile({ service }: { service: ServiceCard }) {
         {/* accent line that draws across the top edge on hover */}
         <span
           aria-hidden
-          className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-primary via-electric to-mint transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+          className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 brand-gradient transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
         />
-        <span className="flex size-10 items-center justify-center rounded-md bg-lilac text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+        <span className="flex size-10 items-center justify-center rounded-md bg-mist text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
           <ServiceIcon name={service.icon} className="size-5 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-110" aria-hidden />
         </span>
         <h3 className="mt-5 font-display text-lg font-semibold text-ink">{service.title}</h3>
@@ -47,7 +47,7 @@ export function ServiceImageCard({ service }: { service: ServiceCard }) {
       >
         <div className="relative">
           <SmartImage src={service.image ?? images.codeDesk} alt="" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" wrapperClassName="aspect-[16/10]" className="group-hover:scale-[1.06]" />
-          <span className="absolute bottom-0 left-6 flex size-11 translate-y-1/2 items-center justify-center rounded-lg bg-primary text-white shadow-lift ring-4 ring-white transition-transform duration-500 group-hover:translate-y-[35%] dark:ring-[#050507]">
+          <span className="absolute bottom-0 left-6 flex size-11 translate-y-1/2 items-center justify-center rounded-lg bg-primary text-white shadow-lift ring-4 ring-white transition-transform duration-500 group-hover:translate-y-[35%] dark:ring-[#02161f]">
             <ServiceIcon name={service.icon} className="size-5" aria-hidden />
           </span>
         </div>

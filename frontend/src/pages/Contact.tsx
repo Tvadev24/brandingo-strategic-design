@@ -26,12 +26,14 @@ export default function Contact() {
   ].filter(Boolean) as { icon: LucideIcon; label: string; value: string; href?: string }[];
 
   const mapQuery = c.mapQuery || c.address;
+  // the pinned listing when an admin has saved one, otherwise a search for the same place
+  const mapUrl = c.mapUrl || (mapQuery && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`);
 
   return (
     <>
       <Seo
         title={type === 'quote' ? 'Get a Quote' : 'Contact Us'}
-        description="Contact VORTEXX TECHNOLOGY about websites, software, mobile apps, cloud and AI projects. Tell us about your idea and get a tailored proposal."
+        description="Contact Brandingo Strategic Design about websites, software, mobile apps, cloud and AI projects. Tell us about your idea and get a tailored proposal."
       />
       <PageHero
         title={type === 'quote' ? 'Get a Quote' : 'Contact Us'}
@@ -65,7 +67,7 @@ export default function Contact() {
                   <ul className="mt-3 divide-y divide-line border-y border-line">
                     {details.map(({ icon: Icon, label, value, href }) => (
                       <li key={label} className="flex gap-3 py-4">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-lilac text-primary">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-mist text-primary">
                           <Icon className="size-5" aria-hidden />
                         </span>
                         <div className="min-w-0">
@@ -86,7 +88,7 @@ export default function Contact() {
 
               <div className="rounded-lg bg-deep p-6 text-white">
                 <h3 className="font-display text-lg font-semibold">What happens next</h3>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] text-white/70 marker:text-cyan">
+                <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] text-white/70 marker:text-accent">
                   <li>We read your message and reply with any questions.</li>
                   <li>A short call to understand goals, scope and timeline.</li>
                   <li>You receive a written proposal with approach and estimate.</li>
@@ -113,6 +115,17 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            {mapUrl && (
+              <a
+                href={mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+              >
+                <MapPin className="size-4 text-accent" aria-hidden />
+                Get directions
+              </a>
+            )}
           </div>
         </section>
       )}

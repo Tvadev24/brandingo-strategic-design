@@ -1,4 +1,4 @@
-# VORTEXX TECHNOLOGY — Website & Admin
+# Brandingo Strategic Design — Website & Admin
 
 Company website, careers portal and admin dashboard.
 

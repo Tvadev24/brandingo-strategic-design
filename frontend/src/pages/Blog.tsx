@@ -40,7 +40,7 @@ export default function Blog() {
 
   return (
     <>
-      <Seo title="Insights & Blog" description="Articles on web development, software engineering, AI and digital transformation from the VORTEXX TECHNOLOGY team." />
+      <Seo title="Insights & Blog" description="Articles on web development, software engineering, AI and digital transformation from the Brandingo Strategic Design team." />
       <PageHero
         title="Ideas worth building on."
         description="Practical articles on technology trends, software development, AI innovation and digital transformation."

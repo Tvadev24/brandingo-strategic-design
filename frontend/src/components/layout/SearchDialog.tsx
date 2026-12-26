@@ -176,7 +176,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       onClick={() => go(r)}
                       className={cn(
                         'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors',
-                        i === active ? 'bg-lilac' : 'hover:bg-surface',
+                        i === active ? 'bg-mist' : 'hover:bg-surface',
                       )}
                     >
                       <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', i === active ? 'bg-primary text-white' : 'bg-surface text-primary')}>

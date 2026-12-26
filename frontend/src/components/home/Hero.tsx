@@ -20,7 +20,7 @@ export function Hero() {
       stripTitle="Websites, custom software, mobile apps, cloud & AI"
       title="Innovating today,"
       titleAccent="engineering tomorrow."
-      description="VORTEXX TECHNOLOGY designs, builds and maintains websites, custom software, mobile apps, cloud platforms and AI solutions for growing businesses."
+      description="Brandingo Strategic Design designs, builds and maintains websites, custom software, mobile apps, cloud platforms and AI solutions for growing businesses."
       image={images.cityDaylight}
       imageAlt="City skyline on a clear day"
       imagePosition="50% 60%"
@@ -40,7 +40,7 @@ export function Hero() {
         {PROMISES.map(({ icon: Icon, title, text, to }) => (
           <motion.li key={title} variants={staggerItem} className="border-line not-last:border-b md:not-last:border-r md:not-last:border-b-0">
             <Link to={to} className="group flex h-full items-start gap-4 p-6 transition-colors duration-300 hover:bg-surface md:p-7">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-lilac text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-mist text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="flex-1">

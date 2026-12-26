@@ -2,7 +2,7 @@ import { images } from '@/data/images';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { SmartImage } from '../ui/SmartImage';
-import { VortexRing } from '../ui/VortexRing';
+import { BrandRing } from '../ui/BrandRing';
 
 interface CtaBandProps {
   title?: string;
@@ -24,7 +24,7 @@ export function CtaBand({
           <div className="group relative overflow-hidden rounded-xl bg-deep px-6 py-12 sm:px-10 md:py-16 lg:px-14">
             <SmartImage src={images.developerDark} alt="" sizes="100vw" wrapperClassName="absolute! inset-0 bg-deep!" className="group-hover:scale-105 duration-[2000ms]!" />
             <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/90 to-deep/25" aria-hidden />
-            <VortexRing tone="light" className="pointer-events-none absolute top-1/2 -right-20 hidden size-[340px] -translate-y-1/2 opacity-20 md:block" />
+            <BrandRing tone="light" className="pointer-events-none absolute top-1/2 -right-20 hidden size-[340px] -translate-y-1/2 opacity-20 md:block" />
             <div className="relative max-w-2xl">
               <h2 className="display-2 text-white">{title}</h2>
               <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{description}</p>

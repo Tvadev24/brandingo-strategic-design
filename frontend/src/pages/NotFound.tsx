@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { Seo } from '@/components/ui/Seo';
-import { VortexRing } from '@/components/ui/VortexRing';
+import { BrandRing } from '@/components/ui/BrandRing';
 
 export default function NotFound({ title = 'Page not found' }: { title?: string }) {
   return (
@@ -19,7 +19,7 @@ export default function NotFound({ title = 'Page not found' }: { title?: string 
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-sm">
-          <VortexRing className="w-full" />
+          <BrandRing className="w-full" />
           <span className="absolute inset-0 flex items-center justify-center font-display text-6xl font-extrabold tracking-tighter text-primary">404</span>
         </div>
       </div>

@@ -58,7 +58,7 @@ export default function IndustryDetail() {
 
       {/* Intro statement */}
       <section className="section relative overflow-hidden bg-white">
-        <Icon aria-hidden className="pointer-events-none absolute top-1/2 -right-16 hidden size-[360px] -translate-y-1/2 text-lilac lg:block" strokeWidth={0.6} />
+        <Icon aria-hidden className="pointer-events-none absolute top-1/2 -right-16 hidden size-[360px] -translate-y-1/2 text-mist lg:block" strokeWidth={0.6} />
         <div className="container-site relative">
           <div className="max-w-4xl">
             <h2 className="font-display text-[1.9rem] leading-[1.2] font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem]">
@@ -87,7 +87,7 @@ export default function IndustryDetail() {
             <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2">
               {industry.challenges.map((c) => (
                 <motion.li key={c.title} variants={staggerItem} className="rounded-xl border border-line bg-white p-5 transition-shadow duration-300 hover:shadow-lift">
-                  <span className="flex size-10 items-center justify-center rounded-lg bg-[#E58A2B]/10 text-[#E58A2B]">
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-[#d94f00]/10 text-[#d94f00]">
                     <AlertTriangle className="size-5" aria-hidden />
                   </span>
                   <h3 className="mt-4 font-display font-semibold text-ink">{c.title}</h3>

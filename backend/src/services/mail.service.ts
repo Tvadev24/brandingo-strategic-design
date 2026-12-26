@@ -46,14 +46,14 @@ const layout = (title: string, body: string) => `<!doctype html>
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E7E6EF">
         <tr><td style="background:#1B083A;padding:24px 32px;color:#fff;font-weight:800;letter-spacing:.08em;font-size:15px">
-          VORTEXX <span style="font-weight:500;letter-spacing:.3em;font-size:11px;opacity:.75">TECHNOLOGY</span>
+          Brandingo <span style="font-weight:500;letter-spacing:.3em;font-size:11px;opacity:.75">STRATEGIC DESIGN</span>
         </td></tr>
         <tr><td style="padding:32px">
           <h1 style="margin:0 0 16px;font-size:20px;line-height:1.3;color:#171525">${escapeHtml(title)}</h1>
           ${body}
         </td></tr>
         <tr><td style="padding:16px 32px 28px;color:#77758A;font-size:12px;border-top:1px solid #EFEEF4">
-          This message was sent by VORTEXX TECHNOLOGY · <a href="${escapeHtml(env.SITE_URL)}" style="color:#1677FF">${escapeHtml(env.SITE_URL.replace(/^https?:\/\//, ''))}</a>
+          This message was sent by Brandingo Strategic Design · <a href="${escapeHtml(env.SITE_URL)}" style="color:#1677FF">${escapeHtml(env.SITE_URL.replace(/^https?:\/\//, ''))}</a>
         </td></tr>
       </table>
     </td></tr>
@@ -93,9 +93,9 @@ export const mailTemplates = {
     return layout(
       'We have received your message',
       p(`Hi ${escapeHtml(name)},`) +
-        p('Thank you for reaching out to VORTEXX TECHNOLOGY. Your message is with our team and we will get back to you shortly.') +
+        p('Thank you for reaching out to Brandingo Strategic Design. Your message is with our team and we will get back to you shortly.') +
         p('If your request is urgent, simply reply to this email with any extra details.') +
-        p('— The VORTEXX TECHNOLOGY team'),
+        p('— The Brandingo Strategic Design team'),
     );
   },
   applicationHr(a: Record<string, unknown>) {
@@ -117,15 +117,15 @@ export const mailTemplates = {
     return layout(
       'Application received',
       p(`Hi ${escapeHtml(name)},`) +
-        p(`Thank you for applying for <strong>${escapeHtml(position)}</strong> at VORTEXX TECHNOLOGY. We have received your application and résumé.`) +
+        p(`Thank you for applying for <strong>${escapeHtml(position)}</strong> at Brandingo Strategic Design. We have received your application and résumé.`) +
         p('Our hiring team reviews every application personally. If your profile matches the role, we will contact you to arrange a conversation.') +
-        p('— Talent team, VORTEXX TECHNOLOGY'),
+        p('— Talent team, Brandingo Strategic Design'),
     );
   },
   newsletterWelcome() {
     return layout(
       'You are subscribed',
-      p('Thanks for subscribing to insights from VORTEXX TECHNOLOGY. We write occasionally about software engineering, product design and practical AI — no spam, and you can unsubscribe at any time by replying to this email.'),
+      p('Thanks for subscribing to insights from Brandingo Strategic Design. We write occasionally about software engineering, product design and practical AI — no spam, and you can unsubscribe at any time by replying to this email.'),
     );
   },
 };

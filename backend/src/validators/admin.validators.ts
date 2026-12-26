@@ -168,6 +168,7 @@ export const settingSchemas = {
     address: optionalText(300),
     businessHours: optionalText(200),
     mapQuery: optionalText(300),
+    mapUrl: optionalUrl,
     foundedYear: z.union([z.coerce.number().int().min(1950).max(2100), z.literal(''), z.null()]).optional().transform((v) => (typeof v === 'number' ? v : null)),
   }),
   socials: z.object({

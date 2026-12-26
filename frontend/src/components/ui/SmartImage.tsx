@@ -16,7 +16,20 @@ export function SmartImage({ src, alt, priority, className, wrapperClassName, si
   const [failed, setFailed] = useState(false);
   const resolved = src.startsWith('/uploads/') ? apiUrl(src) : src;
   return (
-    <div className={cn('relative overflow-hidden bg-lilac', wrapperClassName)}>
+    <div className={cn('relative overflow-hidden bg-mist', wrapperClassName)}>
+      {/* placeholder: shimmers while decoding, keeps the brand mark if the photo never arrives */}
+      {(!loaded || failed) && (
+        <span
+          aria-hidden
+          className={cn('pointer-events-none absolute inset-0 overflow-hidden', !loaded && !failed && 'img-shimmer')}
+        >
+          {failed && (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <img src="/brand/brandingo-mark.png" alt="" className="h-1/4 max-h-16 w-auto opacity-15" />
+            </span>
+          )}
+        </span>
+      )}
       {!failed && (
         <img
           src={resolved}

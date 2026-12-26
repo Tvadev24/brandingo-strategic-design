@@ -111,7 +111,7 @@ export function ResourceField({ field, value, onChange, error }: { field: FieldD
     case 'boolean':
       return (
         <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-4 py-3">
-          <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[#321064]" />
+          <input type="checkbox" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} className="size-4 accent-[#004563]" />
           <span className="text-sm font-medium">{field.label}</span>
         </label>
       );

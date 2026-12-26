@@ -103,7 +103,7 @@ function Openings() {
 export default function Careers() {
   return (
     <>
-      <Seo title="Careers" description="Build your future with VORTEXX TECHNOLOGY. Explore open positions in engineering, design and delivery, and apply online." />
+      <Seo title="Careers" description="Build your future with Brandingo Strategic Design. Explore open positions in engineering, design and delivery, and apply online." />
 
       <PageHero
         title="Build Your Future With Us"

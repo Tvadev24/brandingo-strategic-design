@@ -11,7 +11,7 @@ export interface PostSeed {
   content: string;
 }
 
-const AUTHOR = 'VORTEXX Editorial Team';
+const AUTHOR = 'Brandingo Editorial Team';
 export const blogAuthor = AUTHOR;
 
 export const posts: PostSeed[] = [

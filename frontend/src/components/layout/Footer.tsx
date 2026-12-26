@@ -6,7 +6,7 @@ import { DEFAULT_INTRO } from '@/data/company';
 import { ApiError, api } from '@/services/api';
 import type { SocialKey } from '@/types';
 import { cn } from '@/utils/cn';
-import { VortexRing } from '../ui/VortexRing';
+import { BrandRing } from '../ui/BrandRing';
 import { Logo } from './Navbar';
 
 const SOCIAL_ICONS: Record<SocialKey, { icon: LucideIcon; label: string }> = {
@@ -85,7 +85,7 @@ function NewsletterForm() {
           aria-describedby="newsletter-msg"
         />
         <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} className="hidden" aria-hidden />
-        <button type="submit" disabled={state.status === 'loading'} className="flex size-9 shrink-0 items-center justify-center rounded bg-[#fff] text-deep transition-colors hover:bg-cyan" aria-label="Subscribe">
+        <button type="submit" disabled={state.status === 'loading'} className="flex size-9 shrink-0 items-center justify-center rounded bg-[#fff] text-deep transition-colors hover:bg-accent" aria-label="Subscribe">
           {state.status === 'loading' ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
         </button>
       </div>
@@ -108,12 +108,11 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 bottom-16 sm:bottom-20 z-0 flex items-center justify-center overflow-hidden"
       >
-        <div className="flex items-center font-display font-black tracking-[0.06em] text-[15vw] uppercase leading-none text-white/[0.05] whitespace-nowrap">
-          <span>V</span>
+        <div className="flex items-center font-display font-black tracking-[0.06em] text-[12vw] uppercase leading-none text-white/[0.05] whitespace-nowrap">
+          <span>Branding</span>
           <span className="inline-flex items-center justify-center mx-[0.03em] -translate-y-[0.02em] shrink-0">
-            <VortexRing tone="current" animated={false} className="size-[0.76em]" />
+            <BrandRing tone="current" animated={false} className="size-[0.76em]" />
           </span>
-          <span>RTEXX</span>
         </div>
       </div>
 
@@ -165,25 +164,25 @@ export function Footer() {
                 <ul className="mt-4 space-y-2.5 text-sm text-white/70">
                   {c.email && (
                     <li className="flex gap-3">
-                      <Mail className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+                      <Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                       <a href={`mailto:${c.email}`} className="break-all hover:text-white">{c.email}</a>
                     </li>
                   )}
                   {c.phone && (
                     <li className="flex gap-3">
-                      <Phone className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+                      <Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                       <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="hover:text-white">{c.phone}</a>
                     </li>
                   )}
                   {c.address && (
                     <li className="flex gap-3">
-                      <MapPin className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+                      <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                       <span className="whitespace-pre-line">{c.address}</span>
                     </li>
                   )}
                   {c.businessHours && (
                     <li className="flex gap-3">
-                      <Clock className="mt-0.5 size-4 shrink-0 text-cyan" aria-hidden />
+                      <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                       <span>{c.businessHours}</span>
                     </li>
                   )}

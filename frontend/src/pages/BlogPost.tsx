@@ -61,10 +61,10 @@ export default function BlogPost() {
           datePublished: post.publishedAt,
           dateModified: post.updatedAt,
           author: { '@type': 'Organization', name: post.authorName },
-          publisher: { '@type': 'Organization', name: 'VORTEXX TECHNOLOGY' },
+          publisher: { '@type': 'Organization', name: 'Brandingo Strategic Design' },
         }}
       />
-      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-[55] h-[3px] origin-left bg-gradient-to-r from-primary via-electric to-mint" aria-hidden />
+      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-[55] h-[3px] origin-left brand-gradient" aria-hidden />
 
       <article>
         <header className="bg-surface pt-28 pb-10 md:pt-32">

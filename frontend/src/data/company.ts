@@ -73,8 +73,8 @@ export const DEFAULT_MISSION =
 export const DEFAULT_VISION =
   'To be the technology partner growing companies trust first: known for engineering quality, honest advice and products people enjoy using.';
 export const DEFAULT_INTRO =
-  'VORTEXX TECHNOLOGY is a software development and IT solutions company. We design, build and maintain websites, custom software, mobile apps, cloud infrastructure and AI-powered tools for businesses that want technology to work for them — not the other way round.';
-export const DEFAULT_STORY = `VORTEXX TECHNOLOGY was founded on a simple observation: many businesses are let down not by technology itself, but by how it is delivered — vague estimates, poor communication and software that becomes hard to change soon after launch.
+  'Brandingo Strategic Design is a software development and IT solutions company. We design, build and maintain websites, custom software, mobile apps, cloud infrastructure and AI-powered tools for businesses that want technology to work for them — not the other way round.';
+export const DEFAULT_STORY = `Brandingo Strategic Design was founded on a simple observation: many businesses are let down not by technology itself, but by how it is delivered — vague estimates, poor communication and software that becomes hard to change soon after launch.
 
 We set out to work differently. Every engagement starts with understanding the business problem, not the feature list. We plan in the open, show working software early and often, and write code that the next engineer can understand.
 

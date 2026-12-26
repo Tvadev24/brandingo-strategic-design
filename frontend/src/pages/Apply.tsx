@@ -15,7 +15,7 @@ export default function Apply() {
 
   return (
     <>
-      <Seo title={job ? `Apply — ${job.title}` : 'Job Application'} description="Apply to join VORTEXX TECHNOLOGY." noindex />
+      <Seo title={job ? `Apply — ${job.title}` : 'Job Application'} description="Apply to join Brandingo Strategic Design." noindex />
       <section className="bg-surface pt-28 pb-10 md:pt-32">
         <div className="container-site">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Careers', to: '/careers' }, ...(job ? [{ label: job.title, to: `/careers/jobs/${job.slug}` }] : []), { label: 'Apply' }]} />

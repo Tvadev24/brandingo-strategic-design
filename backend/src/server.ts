@@ -5,7 +5,7 @@ import { prisma } from './config/prisma.js';
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  console.info(`VORTEXX API listening on http://localhost:${env.PORT}`);
+  console.info(`Brandingo API listening on http://localhost:${env.PORT}`);
   if (!env.smtpEnabled) console.info('SMTP not configured — emails will be logged instead of sent.');
   if (!env.cloudinaryEnabled) console.info('Cloudinary not configured — images are stored in uploads/images.');
 });

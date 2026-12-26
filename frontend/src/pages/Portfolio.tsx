@@ -39,12 +39,12 @@ export default function Portfolio() {
 
   return (
     <>
-      <Seo title="Portfolio" description="Selected projects designed and engineered by VORTEXX TECHNOLOGY across web, mobile, cloud and AI." />
+      <Seo title="Portfolio" description="Selected projects designed and engineered by Brandingo Strategic Design across web, mobile, cloud and AI." />
       <PageHero
         title="Work that speaks for itself."
         description="A selection of products we have designed, built and launched. Filter by category or industry to find work similar to yours."
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Portfolio' }]}
-        image={images.workspace}
+        image={images.brandCollateral}
         imageAlt="Designer’s desk with large monitor and tablet"
       />
 

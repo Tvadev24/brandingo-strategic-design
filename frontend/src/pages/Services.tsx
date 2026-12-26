@@ -70,7 +70,7 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description="Website development, custom software, mobile apps, UI/UX, e-commerce, digital marketing, SEO, AI, cloud, APIs, IT consulting and support from VORTEXX TECHNOLOGY."
+        description="Website development, custom software, mobile apps, UI/UX, e-commerce, digital marketing, SEO, AI, cloud, APIs, IT consulting and support from Brandingo Strategic Design."
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'ItemList',
@@ -84,7 +84,7 @@ export default function Services() {
         title="Technology services that move"
         titleAccent="your business forward."
         description="Pick a single service or bring us the whole journey. Either way you get one accountable team, a clear plan and software you own."
-        image={images.teamTalk}
+        image={images.designerDesk}
         imageAlt="A team discussing a project in a modern office"
         actions={
           <>
@@ -109,7 +109,7 @@ export default function Services() {
           </div>
           <Reveal delay={0.1} className="space-y-4 text-[17px] leading-relaxed text-body lg:col-span-7 lg:pt-8">
             <p>
-              VORTEXX TECHNOLOGY brings strategy, design, engineering, infrastructure and growth together under one roof. Each project is shaped
+              Brandingo Strategic Design brings strategy, design, engineering, infrastructure and growth together under one roof. Each project is shaped
               around the outcome you want — more enquiries, faster operations, a new product in the market — rather than a fixed menu of
               deliverables.
             </p>

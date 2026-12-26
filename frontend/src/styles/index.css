@@ -5,25 +5,33 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ─── Design tokens ──────────────────────────────────────────────────────────
-   Colours come from the VORTEXX logo: the deep violet wordmark and the blue /
-   teal / green dashes of the ring. Spacing follows Tailwind's 4px scale used in
-   8px steps (2, 4, 6, 8, 12, 16, 24, 32…). */
+   Colours are derived from the Brandingo logo: the navy #004563 of the BG monogram
+   and wordmark, and the #ff5e00 orange of the dot and arc. Navy carries structure
+   and type; orange is the accent only — at 3.1:1 on white it is never used for small
+   text. Spacing follows Tailwind's 4px scale used in 8px steps (2, 4, 6, 8, 12…). */
 @theme {
-  --color-primary: #321064;
-  --color-primary-600: #2a0d55;
-  --color-deep: #0b0b0f;
-  --color-night: #050507;
-  --color-night-2: #111116;
-  --color-electric: #1677ff;
-  --color-cyan: #00c6d7;
-  --color-mint: #25c58a;
-  --color-ink: #171525;
-  --color-muted: #77758a;
-  --color-surface: #f6f7fb;
-  --color-line: #e7e6ef;
+  /* Brand navy — 9.6:1 on white */
+  --color-primary: #004563;
+  --color-primary-600: #00354d;
+  /* Brand orange — accent, large text and UI only */
+  --color-accent: #ff5e00;
+  --color-accent-600: #d94f00;
+  /* Dark navy canvases */
+  --color-deep: #04222f;
+  --color-night: #02161f;
+  --color-night-2: #06293a;
+  /* Links and focus rings — lighter navy, 4.6:1 on white */
+  --color-electric: #0a6c96;
+  /* Success only — darkened to clear 4.5:1 on white */
+  --color-mint: #158059;
+  --color-ink: #0b1f29;
+  --color-muted: #5d7681;
+  --color-surface: #f1f6f9;
+  --color-line: #dbe7ed;
   --color-line-dark: rgb(255 255 255 / 0.1);
-  --color-lilac: #ece8f6;
-  --color-body: #3b3950;
+  /* Pale navy tint used behind cards and image placeholders */
+  --color-mist: #e1eff5;
+  --color-body: #31505d;
 
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -35,8 +43,8 @@
   --radius-xl: 10px;
   --radius-2xl: 12px;
 
-  --shadow-soft: 0 1px 2px rgb(23 21 37 / 0.05);
-  --shadow-lift: 0 4px 16px -4px rgb(23 21 37 / 0.10);
+  --shadow-soft: 0 1px 2px rgb(11 31 41 / 0.06);
+  --shadow-lift: 0 4px 16px -4px rgb(11 31 41 / 0.12);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -77,6 +85,18 @@
   .eyebrow {
     @apply inline-block text-sm font-semibold;
   }
+  /* Section eyebrows carry a short accent rule; plain .eyebrow labels stay bare. */
+  .eyebrow-rule {
+    @apply inline-flex items-center gap-2.5;
+  }
+  .eyebrow-rule::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.55;
+  }
   .display-1 {
     @apply font-display text-[2.125rem] leading-[1.12] font-bold sm:text-[2.75rem] lg:text-[3.25rem];
     letter-spacing: -0.025em;
@@ -97,17 +117,28 @@
 }
 
 /* ─── Motion ──────────────────────────────────────────────────────────────── */
-/* Home hero: hexagon lattice drifts slowly; a cyan light band pulses across the photo */
-@keyframes lattice-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-90px, 0, 0); }
+
+/* The brand gradient: navy running into the logo orange. One definition so the
+   scroll bars and the accent rules that draw across cards always agree. */
+.brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-primary) 0%, var(--color-electric) 45%, var(--color-accent) 100%);
 }
-.hero-lattice { animation: lattice-drift 30s linear infinite alternate; }
-@keyframes streak {
-  0%, 100% { opacity: 0.55; transform: translateX(-6%) skewY(-3deg); }
-  50% { opacity: 1; transform: translateX(6%) skewY(-3deg); }
+
+/* Shimmer that sweeps a photo's placeholder until the image itself has decoded */
+@keyframes img-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
-.hero-streak { animation: streak 9s ease-in-out infinite; }
+.img-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: img-shimmer 1.6s linear infinite;
+}
+[data-theme='dark'] .img-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
+}
 
 /* Decorative dot grid; colour comes from the element's text colour */
 .bg-dots {
@@ -183,35 +214,36 @@
    Sections with `.section-white` intentionally flip back to crisp white. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --color-ink: #f4f4f6;
-  --color-body: #c4c4cf;
-  --color-muted: #8e8e9e;
-  --color-surface: #0c0c10;
-  --color-line: #22222a;
-  --color-lilac: #181822;
-  --color-primary: #3b82f6;
+  --color-ink: #eef4f7;
+  --color-body: #bccdd5;
+  --color-muted: #8099a5;
+  --color-surface: #07161d;
+  --color-line: #1b2f39;
+  --color-mist: #0f2530;
+  /* Navy lifted until it reads on the dark canvas — 7.0:1 */
+  --color-primary: #3aa8d8;
   --shadow-lift: 0 12px 32px -10px rgb(0 0 0 / 0.75);
 }
-html[data-site-theme='dark'] body { background: #050507; }
+html[data-site-theme='dark'] body { background: #02161f; }
 
 /* Plain white surfaces become the obsidian black canvas. Anything meant to stay white uses bg-[#fff] or .section-white. */
-[data-theme='dark'] .bg-white { background-color: #050507; }
-[data-theme='dark'] .bg-white\/95 { background-color: rgb(5 5 7 / 0.94); }
-[data-theme='dark'] .bg-white\/90 { background-color: rgb(14 14 18 / 0.92); }
-[data-theme='dark'] .bg-white\/85 { background-color: rgb(14 14 18 / 0.85); }
+[data-theme='dark'] .bg-white { background-color: #02161f; }
+[data-theme='dark'] .bg-white\/95 { background-color: rgb(2 22 31 / 0.94); }
+[data-theme='dark'] .bg-white\/90 { background-color: rgb(6 41 58 / 0.92); }
+[data-theme='dark'] .bg-white\/85 { background-color: rgb(6 41 58 / 0.85); }
 [data-theme='dark'] .prose-vx { --tw-prose-headings: var(--color-ink); --tw-prose-bold: var(--color-ink); --tw-prose-quotes: var(--color-ink); --tw-prose-hr: var(--color-line); }
 
 /* Crisp white contrast portions within the black theme */
 .section-white {
   background-color: #ffffff;
   color: #09090b;
-  --color-ink: #09090b;
-  --color-body: #3f3f46;
-  --color-muted: #52525b;
-  --color-surface: #f4f4f6;
-  --color-line: #e4e4e7;
-  --color-lilac: #f0f2f7;
-  --color-primary: #09090b;
+  --color-ink: #0b1f29;
+  --color-body: #3b525d;
+  --color-muted: #4e6671;
+  --color-surface: #f4f6f8;
+  --color-line: #e2e8eb;
+  --color-mist: #edf3f6;
+  --color-primary: #0b1f29;
   --shadow-lift: 0 10px 30px -10px rgb(0 0 0 / 0.12);
 }
 [data-theme='dark'] .section-white,

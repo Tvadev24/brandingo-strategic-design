@@ -55,8 +55,30 @@ export const images = {
   aiConcept: u('1677442136019-21780ecad995'),
   citySkyline: u('1514565131-fce0801e5785'),
   cityDaylight: u('1477959858617-67f85cf4f1df', 2000),
-  /** Violet-lit desk with monitoring code on screen and the logo on the mug (built from an Unsplash photo) */
+  /** Brandingo-branded desk scene, navy-lit, logo on the mug (built from an Unsplash photo) */
   featureWorkspace: '/images/feature-workspace.webp',
+
+  /* ─── Design studio ──────────────────────────────────────────────────────
+     Brand, identity and design-practice photography. Every id below was
+     fetched and checked before being added. */
+  colorSwatches: u('1561070791-2526d30994b5'),
+  designBooks: u('1658863025658-4a259cc68fc9'),
+  materialSamples: u('1716471330463-f475b00f0506'),
+  designSystem: u('1558655146-d09347e92766'),
+  designerDesk: u('1572044162444-ad60f128bdea'),
+  logoSketching: u('1611241893603-3c359704e0ee'),
+  studioArtist: u('1744686909434-fd158fca1c35'),
+  creativeSuite: u('1626785774573-4b799315345d'),
+  brandCollateral: u('1636247499734-893da2bcfc1c'),
+  strategySession: u('1758873272540-439a105db676'),
+  brandIdentityDesk: u('1548094990-c16ca90f1f0d'),
+  creativeStudioNight: u('1626785774625-ddcddc3445e9'),
+  paletteMonitor: u('1690228254548-31ef53e40cd1'),
+  typographyWork: u('1613909207039-6b173b755cc1'),
+  exhibitionWall: u('1780328863518-59a2105192ac'),
+  brandStationery: u('1763705857736-2b4f16a33758'),
+  creativeLaptop: u('1519408469771-2586093c3f14'),
+  logoDesignScreen: u('1776278806688-64ef6a7e2cc5'),
 };
 
 type ImageKey = keyof typeof images;
@@ -67,9 +89,9 @@ const SERVICE_GALLERY: Record<string, string[]> = {
   'website-development': pick('codeLaptop', 'analyticsLaptop', 'deviceTesting'),
   'custom-software-development': pick('developerDark', 'codeDark', 'planningBoard'),
   'mobile-app-development': pick('phoneHand', 'tabletUser', 'wireframeSketch'),
-  'ui-ux-design': pick('tabletWireframe', 'wireframeSketch', 'planningBoard'),
+  'ui-ux-design': pick('designSystem', 'typographyWork', 'logoDesignScreen'),
   'e-commerce-development': pick('retailCheckout', 'phoneApps', 'analyticsLaptop'),
-  'digital-marketing': pick('reportLaptop', 'teamLaptops', 'meetingDiscuss'),
+  'digital-marketing': pick('brandCollateral', 'strategySession', 'reportLaptop'),
   'seo-services': pick('analyticsLaptop', 'codeDesk', 'teamTalk'),
   'ai-machine-learning': pick('aiConcept', 'dataTunnel', 'developerDark'),
   'cloud-solutions': pick('earthNetwork', 'networkCables', 'featureWorkspace'),
@@ -78,4 +100,4 @@ const SERVICE_GALLERY: Record<string, string[]> = {
   'maintenance-support': pick('deviceTesting', 'teamHands', 'featureWorkspace'),
 };
 
-export const serviceGallery = (slug: string) => SERVICE_GALLERY[slug] ?? pick('codeLaptop', 'teamLaptops', 'meetingDiscuss');
+export const serviceGallery = (slug: string) => SERVICE_GALLERY[slug] ?? pick('designerDesk', 'strategySession', 'brandIdentityDesk');

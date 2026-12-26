@@ -31,7 +31,7 @@ export function ContactBlock({
             <p className="mt-4 leading-relaxed text-muted">{description}</p>
             <ul className="mt-8 space-y-4 text-sm">
               <li className="flex gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lilac text-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-mist text-primary">
                   <MessageSquareText className="size-5" aria-hidden />
                 </span>
                 <span>
@@ -41,7 +41,7 @@ export function ContactBlock({
               </li>
               {email && (
                 <li className="flex gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lilac text-primary">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-mist text-primary">
                     <Mail className="size-5" aria-hidden />
                   </span>
                   <span>

@@ -20,11 +20,11 @@ export function AboutPreview() {
     <section className="section bg-white">
       <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <ImageReveal className="rounded-xl">
-          <SmartImage src={images.collaboration} alt="Our team collaborating around a laptop" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="aspect-[4/3]" />
+          <SmartImage src={images.strategySession} alt="Our team collaborating around a laptop" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="aspect-[4/3]" />
         </ImageReveal>
 
         <Reveal delay={0.05}>
-          <Eyebrow>About VORTEXX</Eyebrow>
+          <Eyebrow>About Brandingo</Eyebrow>
           <h2 className="display-2 mt-2">
             <SplitWords text="A technology partner that builds for the long run" delay={0.1} />
           </h2>

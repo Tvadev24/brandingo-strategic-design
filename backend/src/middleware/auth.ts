@@ -26,7 +26,7 @@ declare global {
 export function signToken(userId: string) {
   return jwt.sign({ sub: userId }, env.JWT_SECRET, {
     expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
-    issuer: 'vortexx-api',
+    issuer: 'brandingo-api',
   });
 }
 
@@ -44,7 +44,7 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
 
   let payload: jwt.JwtPayload;
   try {
-    payload = jwt.verify(token, env.JWT_SECRET, { issuer: 'vortexx-api' }) as jwt.JwtPayload;
+    payload = jwt.verify(token, env.JWT_SECRET, { issuer: 'brandingo-api' }) as jwt.JwtPayload;
   } catch {
     throw new HttpError(401, 'Session expired, please sign in again');
   }

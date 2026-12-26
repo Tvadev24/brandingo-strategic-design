@@ -20,7 +20,7 @@ const schema = z.object({
   SMTP_SECURE: bool,
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  MAIL_FROM: z.string().default('VORTEXX TECHNOLOGY <no-reply@example.com>'),
+  MAIL_FROM: z.string().default('Brandingo Strategic Design <no-reply@example.com>'),
   ADMIN_NOTIFY_EMAIL: z.string().optional(),
   HR_NOTIFY_EMAIL: z.string().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),

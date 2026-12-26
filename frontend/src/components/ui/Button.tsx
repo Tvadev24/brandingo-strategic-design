@@ -7,10 +7,10 @@ type Variant = 'primary' | 'secondary' | 'light' | 'outline-light' | 'ghost' | '
 type Size = 'sm' | 'md' | 'lg';
 
 const base =
-  'group/btn inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60';
+  'group/btn inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-[color,background-color,border-color,transform,box-shadow] duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
-  primary: 'btn-sheen bg-primary text-white hover:bg-deep',
+  primary: 'btn-sheen bg-primary text-white shadow-[0_6px_18px_-8px_rgb(0_69_99/0.75)] hover:bg-deep hover:shadow-[0_10px_26px_-10px_rgb(0_69_99/0.85)]',
   secondary: 'border border-ink/20 bg-white text-ink hover:border-ink/50',
   light: 'bg-[#fff] text-deep hover:bg-zinc-200',
   'outline-light': 'border border-white/25 text-white hover:border-white/60 hover:bg-white/5',

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Cloud, Globe, PenTool, ShoppingBag, Smartphone, Sparkles, type LucideIcon } from 'lucide-react';
 import { ENGAGEMENTS, HOME_FAQ, WORK_SCENES } from '@/data/company';
 import { images } from '@/data/images';
 import { cn } from '@/utils/cn';
@@ -11,21 +11,75 @@ import { ease, ImageReveal, Reveal, Stagger, staggerItem } from '../ui/Reveal';
 import { SectionHeader } from '../ui/Section';
 import { SmartImage } from '../ui/SmartImage';
 
-const SOLUTIONS = [
-  { slug: 'website-development', title: 'Websites & web apps', text: 'Fast, accessible sites and portals built for search visibility and easy updates.', image: images.codeDesk },
-  { slug: 'mobile-app-development', title: 'Mobile apps', text: 'Native-quality iOS and Android apps from one well-tested codebase.', image: images.phoneApps },
-  { slug: 'ui-ux-design', title: 'UI/UX design', text: 'Research-led flows and interfaces that are simple to learn and pleasant to use.', image: images.wireframeSketch },
-  { slug: 'ai-machine-learning', title: 'AI & machine learning', text: 'Assistants, automation and prediction features grounded in your own data.', image: images.aiConcept },
-  { slug: 'cloud-solutions', title: 'Cloud solutions', text: 'Secure, observable infrastructure that scales with demand and keeps costs visible.', image: images.earthNetwork },
-  { slug: 'e-commerce-development', title: 'E-commerce', text: 'Storefronts, payments and order workflows that are quick to run day to day.', image: images.retailCheckout },
+interface SolutionItem {
+  slug: string;
+  title: string;
+  text: string;
+  image: string;
+  icon: LucideIcon;
+  highlights: string[];
+}
+
+const SOLUTIONS: SolutionItem[] = [
+  {
+    slug: 'website-development',
+    title: 'Websites & web apps',
+    text: 'Fast, accessible sites and portals built for search visibility and easy updates.',
+    image: images.codeDesk,
+    icon: Globe,
+    highlights: ['SEO-first architecture', 'Custom portals', 'CMS & API ready'],
+  },
+  {
+    slug: 'mobile-app-development',
+    title: 'Mobile apps',
+    text: 'Native-quality iOS and Android apps from one well-tested codebase.',
+    image: images.phoneApps,
+    icon: Smartphone,
+    highlights: ['iOS & Android', 'Offline-first sync', 'Store deployment'],
+  },
+  {
+    slug: 'ui-ux-design',
+    title: 'UI/UX design',
+    text: 'Research-led flows and interfaces that are simple to learn and pleasant to use.',
+    image: images.wireframeSketch,
+    icon: PenTool,
+    highlights: ['Design systems', 'Interactive prototypes', 'Usability testing'],
+  },
+  {
+    slug: 'ai-machine-learning',
+    title: 'AI & machine learning',
+    text: 'Assistants, automation and prediction features grounded in your own data.',
+    image: images.aiConcept,
+    icon: Sparkles,
+    highlights: ['RAG & AI agents', 'Workflow automation', 'Custom models'],
+  },
+  {
+    slug: 'cloud-solutions',
+    title: 'Cloud solutions',
+    text: 'Secure, observable infrastructure that scales with demand and keeps costs visible.',
+    image: images.earthNetwork,
+    icon: Cloud,
+    highlights: ['CI/CD pipelines', 'Auto-scaling', 'Zero-downtime ops'],
+  },
+  {
+    slug: 'e-commerce-development',
+    title: 'E-commerce',
+    text: 'Storefronts, payments and order workflows that are quick to run day to day.',
+    image: images.retailCheckout,
+    icon: ShoppingBag,
+    highlights: ['Custom checkout', 'Inventory sync', 'Multi-currency'],
+  },
 ];
 
 /**
- * Solutions as image panels. On desktop the hovered (or focused) panel widens to reveal its
- * description; on smaller screens the panels become a horizontally scrolling row.
+ * Solutions as an interactive split showcase: a selectable list of capabilities on the left
+ * paired with a rich animated preview stage on the right.
  */
 export function SolutionsShowcase() {
   const [active, setActive] = useState(0);
+  const current = SOLUTIONS[active];
+  const ActiveIcon = current.icon;
+
   return (
     <section className="section bg-white">
       <div className="container-site">
@@ -35,79 +89,148 @@ export function SolutionsShowcase() {
           description="From the first landing page to AI-powered platforms — explore what our teams design and engineer."
         />
 
-        {/* desktop: expanding panels */}
-        <Reveal className="hidden h-[520px] gap-3 lg:flex">
-          {SOLUTIONS.map((s, i) => {
-            const isActive = active === i;
-            return (
-              <Link
-                key={s.slug}
-                to={`/services/${s.slug}`}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className={cn(
-                  'group relative min-w-0 overflow-hidden rounded-xl transition-[flex-grow] duration-700 ease-[var(--ease-out-expo)]',
-                  isActive ? 'grow-[5]' : 'grow',
-                )}
-                style={{ flexBasis: 0 }}
-              >
-                <SmartImage
-                  src={s.image}
-                  alt=""
-                  sizes="(min-width:1024px) 60vw, 100vw"
-                  wrapperClassName="absolute! inset-0"
-                  className={cn(isActive ? 'scale-100' : 'scale-110 grayscale-[40%]')}
-                />
-                <div className={cn('absolute inset-0 bg-gradient-to-t from-night/90 via-night/40 to-night/10 transition-opacity duration-700', !isActive && 'bg-night/40')} />
-
-                {/* collapsed: vertical label */}
-                <span
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left: interactive solution selector */}
+          <div className="flex flex-col justify-between gap-2.5 lg:col-span-5">
+            {SOLUTIONS.map((s, i) => {
+              const isActive = active === i;
+              const Icon = s.icon;
+              return (
+                <button
+                  key={s.slug}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  aria-pressed={isActive}
                   className={cn(
-                    'absolute bottom-6 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap font-display text-lg font-semibold text-white transition-opacity duration-300 [writing-mode:vertical-rl] rotate-180',
-                    isActive ? 'opacity-0' : 'opacity-100',
+                    'group relative flex w-full items-center gap-4 overflow-hidden rounded-xl border px-4 py-3.5 text-left transition-all duration-300',
+                    isActive
+                      ? 'border-primary/40 bg-surface shadow-soft dark:border-accent/40'
+                      : 'border-line bg-white hover:border-primary/25 hover:bg-surface/60',
                   )}
                 >
-                  {s.title}
-                </span>
-
-                {/* expanded: title, text and link */}
-                <AnimatePresence>
                   {isActive && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease, delay: 0.2 } }}
-                      exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                      className="absolute inset-x-0 bottom-0 p-8"
-                    >
-                      <span className="text-sm font-semibold text-cyan">{String(i + 1).padStart(2, '0')}</span>
-                      <h3 className="mt-2 font-display text-3xl font-bold text-white">{s.title}</h3>
-                      <p className="mt-3 max-w-md text-white/75">{s.text}</p>
-                      <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#fff] px-4 py-2 text-sm font-semibold text-deep transition-colors group-hover:bg-cyan">
-                        Explore service <ArrowUpRight className="size-4" aria-hidden />
-                      </span>
-                    </motion.div>
+                    <motion.span
+                      layoutId="solution-active-bar"
+                      transition={{ duration: 0.35, ease }}
+                      className="brand-gradient absolute inset-y-2 left-0 w-1 rounded-r-full"
+                    />
                   )}
-                </AnimatePresence>
-              </Link>
-            );
-          })}
-        </Reveal>
 
-        {/* mobile / tablet: snap-scrolling cards */}
-        <Stagger as="ul" className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden">
-          {SOLUTIONS.map((s) => (
-            <motion.li key={s.slug} variants={staggerItem} className="w-[78%] shrink-0 snap-start sm:w-[45%]">
-              <Link to={`/services/${s.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl">
-                <SmartImage src={s.image} alt="" sizes="80vw" wrapperClassName="absolute! inset-0" className="group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-display text-xl font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-white/75">{s.text}</p>
-                </div>
-              </Link>
-            </motion.li>
-          ))}
-        </Stagger>
+                  <span
+                    className={cn(
+                      'flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-300',
+                      isActive
+                        ? 'bg-primary text-white dark:bg-accent dark:text-white'
+                        : 'bg-mist text-primary group-hover:bg-primary/10',
+                    )}
+                  >
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-semibold text-accent">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="truncate font-display text-base font-bold text-ink sm:text-lg">
+                        {s.title}
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs text-muted sm:text-sm">
+                      {s.text}
+                    </span>
+                  </span>
+
+                  <ArrowUpRight
+                    className={cn(
+                      'size-4 shrink-0 transition-all duration-300',
+                      isActive
+                        ? 'translate-x-0 text-primary opacity-100 dark:text-accent'
+                        : '-translate-x-1 text-muted opacity-0 group-hover:translate-x-0 group-hover:opacity-100',
+                    )}
+                    aria-hidden
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: animated visual stage */}
+          <div className="relative flex min-h-[400px] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-night lg:col-span-7 lg:min-h-[520px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.slug}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.45, ease }}
+                className="absolute inset-0"
+              >
+                <SmartImage
+                  src={current.image}
+                  alt={current.title}
+                  sizes="(min-width:1024px) 58vw, 100vw"
+                  wrapperClassName="size-full"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/15" />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Top bar */}
+            <div className="relative z-10 flex items-center justify-between p-6 sm:p-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-night/60 px-3.5 py-1.5 font-mono text-xs font-medium text-white/90 backdrop-blur-md">
+                <span className="size-1.5 rounded-full bg-accent" />
+                {String(active + 1).padStart(2, '0')} / {String(SOLUTIONS.length).padStart(2, '0')}
+              </span>
+              <span className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-night/60 text-white backdrop-blur-md">
+                <ActiveIcon className="size-4" aria-hidden />
+              </span>
+            </div>
+
+            {/* Bottom content */}
+            <div className="relative z-10 p-6 sm:p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.slug}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease }}
+                >
+                  <h3 className="font-display text-2xl font-bold text-white sm:text-4xl">
+                    {current.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                    {current.text}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {current.highlights.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-6">
+                    <Link
+                      to={`/services/${current.slug}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#fff] px-5 py-2.5 text-sm font-semibold text-night transition-colors duration-300 hover:bg-accent hover:text-white"
+                    >
+                      Explore {current.title.toLowerCase()}
+                      <ArrowUpRight className="size-4" aria-hidden />
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

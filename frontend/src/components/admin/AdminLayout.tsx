@@ -67,7 +67,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Admin" className="flex h-full flex-col">
       <Link to="/admin" className="flex items-center gap-3 px-6 py-6" onClick={onNavigate}>
-        <img src="/brand/vortexx-logo-white.png" alt="VORTEXX TECHNOLOGY" className="h-7 w-auto" />
+        <img src="/brand/brandingo-logo-white.png" alt="Brandingo Strategic Design" className="h-7 w-auto" />
       </Link>
       <div className="flex-1 space-y-6 overflow-y-auto px-3 pb-6">
         {ADMIN_NAV.map((g) => {
@@ -112,7 +112,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-surface">
-      <title>Admin | VORTEXX TECHNOLOGY</title>
+      <title>Admin | Brandingo Strategic Design</title>
       <meta name="robots" content="noindex, nofollow" />
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-deep lg:block">
         <Sidebar />

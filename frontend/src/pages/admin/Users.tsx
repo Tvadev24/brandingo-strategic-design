@@ -152,7 +152,7 @@ export default function Users() {
             hint={editing === 'new' ? 'At least 10 characters with letters and numbers' : 'Leave empty to keep the current password'}
           />
           <label className="flex items-center gap-3 rounded-lg border border-line px-4 py-3">
-            <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))} className="size-4 accent-[#321064]" />
+            <input type="checkbox" checked={form.isActive} onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))} className="size-4 accent-[#004563]" />
             <span className="text-sm font-medium">Account active</span>
           </label>
         </div>

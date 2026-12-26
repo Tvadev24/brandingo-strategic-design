@@ -4,7 +4,7 @@ import { Reveal, SplitWords } from './Reveal';
 
 /** Small label above a heading. */
 export function Eyebrow({ children, dark, className }: { children: ReactNode; dark?: boolean; className?: string }) {
-  return <span className={cn('eyebrow', dark ? 'text-cyan' : 'text-electric', className)}>{children}</span>;
+  return <span className={cn('eyebrow eyebrow-rule', dark ? 'text-accent' : 'text-electric', className)}>{children}</span>;
 }
 
 interface SectionHeaderProps {

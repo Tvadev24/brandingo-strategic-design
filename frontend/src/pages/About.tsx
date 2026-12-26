@@ -35,7 +35,7 @@ function Team() {
                 {m.photo ? (
                   <SmartImage src={m.photo} alt={m.name} sizes="(min-width:1024px) 25vw, 50vw" wrapperClassName="aspect-[4/5] rounded-lg" />
                 ) : (
-                  <div className="flex aspect-[4/5] items-center justify-center rounded-lg bg-lilac font-display text-4xl font-bold text-primary">
+                  <div className="flex aspect-[4/5] items-center justify-center rounded-lg bg-mist font-display text-4xl font-bold text-primary">
                     {m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
                   </div>
                 )}
@@ -71,7 +71,7 @@ export default function About() {
 
   return (
     <>
-      <Seo title="About Us" description="Learn about VORTEXX TECHNOLOGY — our story, mission, values and the way we design, build and support software for growing businesses." />
+      <Seo title="About Us" description="Learn about Brandingo Strategic Design — our story, mission, values and the way we design, build and support software for growing businesses." />
       <PageHero
         title="We turn ideas into dependable software"
         description={settings.about.intro || DEFAULT_INTRO}

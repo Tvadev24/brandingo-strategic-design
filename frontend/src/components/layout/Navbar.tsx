@@ -14,12 +14,12 @@ export function Logo({ light, className }: { light?: boolean; className?: string
   const { theme } = useTheme();
   light = light || theme === 'dark';
   return (
-    <Link to="/" className={cn('inline-flex shrink-0 items-center', className)} aria-label="VORTEXX TECHNOLOGY — home">
+    <Link to="/" className={cn('inline-flex shrink-0 items-center', className)} aria-label="Brandingo Strategic Design — home">
       <img
-        src={light ? '/brand/vortexx-logo-white.png' : '/brand/vortexx-logo.png'}
-        alt="VORTEXX TECHNOLOGY"
-        width={1200}
-        height={289}
+        src={light ? '/brand/brandingo-logo-white.png' : '/brand/brandingo-logo.png'}
+        alt="Brandingo Strategic Design"
+        width={1220}
+        height={320}
         className="h-8 w-auto sm:h-9"
       />
     </Link>

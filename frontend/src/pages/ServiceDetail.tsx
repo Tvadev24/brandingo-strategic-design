@@ -53,7 +53,7 @@ export default function ServiceDetail() {
         description={s.summary}
         image={s.image ?? undefined}
         jsonLd={[
-          { '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.summary, provider: { '@type': 'Organization', name: 'VORTEXX TECHNOLOGY' } },
+          { '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.summary, provider: { '@type': 'Organization', name: 'Brandingo Strategic Design' } },
           { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
         ]}
       />
@@ -85,7 +85,7 @@ export default function ServiceDetail() {
               <SmartImage src={gallery[0]!} alt="" sizes="(min-width:1024px) 45vw, 100vw" wrapperClassName="aspect-[4/3]" />
             </ImageReveal>
             <Reveal delay={0.3} className="absolute -right-4 -bottom-10 hidden w-[46%] sm:block lg:-right-8">
-              <SmartImage src={gallery[1]!} alt="" sizes="260px" wrapperClassName="aspect-[4/3] rounded-xl ring-8 ring-white shadow-lift dark:ring-[#0b0918]" />
+              <SmartImage src={gallery[1]!} alt="" sizes="260px" wrapperClassName="aspect-[4/3] rounded-xl ring-8 ring-white shadow-lift dark:ring-[#03151d]" />
             </Reveal>
             <Reveal delay={0.45} y={12} className="absolute top-6 -left-3 sm:-left-6">
               <div className="flex items-center gap-3 rounded-xl bg-white/90 py-3 pr-5 pl-3 shadow-lift ring-1 ring-line backdrop-blur">
@@ -119,7 +119,7 @@ export default function ServiceDetail() {
             </h2>
             <div className="relative mt-8 hidden min-h-[260px] flex-1 lg:block">
               {/* soft violet glow behind the frame */}
-              <div aria-hidden className="absolute -inset-3 -z-0 rounded-[28px] bg-gradient-to-br from-[#7c3aed]/25 via-electric/15 to-transparent blur-2xl" />
+              <div aria-hidden className="absolute -inset-3 -z-0 rounded-[28px] bg-gradient-to-br from-[#0a7aa8]/25 via-accent/12 to-transparent blur-2xl" />
               <ImageReveal className="absolute! inset-0 rounded-2xl shadow-[0_30px_60px_-24px_rgb(50_16_100/0.55)] ring-1 ring-white/60 dark:ring-white/10">
                 <SmartImage src={gallery[2]!} alt="" sizes="30vw" wrapperClassName="absolute! inset-0 bg-deep!" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep/40 via-transparent to-transparent" />
@@ -135,7 +135,7 @@ export default function ServiceDetail() {
               >
                 <h3 className="font-display font-semibold text-ink transition-colors group-hover:text-primary">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.description}</p>
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-primary via-electric to-mint transition-transform duration-500 group-hover:scale-x-100" />
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 brand-gradient transition-transform duration-500 group-hover:scale-x-100" />
               </motion.li>
             ))}
           </Stagger>

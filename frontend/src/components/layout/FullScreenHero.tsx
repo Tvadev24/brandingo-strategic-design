@@ -31,7 +31,7 @@ export function FullScreenHero({ crumbs, title, description, image, imageAlt, ac
       </motion.div>
       {/* darken the bottom and left so the white title reads on any photo */}
       <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/35 to-night/10" aria-hidden />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1b083a]/70 via-[#1b083a]/20 to-transparent" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#022533]/70 via-[#022533]/20 to-transparent" aria-hidden />
 
       <motion.div className="container-site relative flex h-full flex-col justify-end pb-16 md:pb-20" style={{ y: textY, opacity: fade }}>
         <motion.nav

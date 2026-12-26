@@ -4,7 +4,7 @@ import { Lock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Feedback';
 import { Input } from '@/components/ui/Field';
-import { VortexRing } from '@/components/ui/VortexRing';
+import { BrandRing } from '@/components/ui/BrandRing';
 import { useAuth } from '@/context/AuthContext';
 import { ApiError } from '@/services/api';
 
@@ -34,17 +34,17 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <title>Sign in | VORTEXX Admin</title>
+      <title>Sign in | Brandingo Admin</title>
       <meta name="robots" content="noindex, nofollow" />
       <div className="relative hidden overflow-hidden bg-deep lg:block">
-        <VortexRing tone="light" className="absolute top-1/2 left-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 opacity-90" />
-        <img src="/brand/vortexx-logo-white.png" alt="VORTEXX TECHNOLOGY" className="absolute top-10 left-10 h-8" />
+        <BrandRing tone="light" className="absolute top-1/2 left-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 opacity-90" />
+        <img src="/brand/brandingo-logo-white.png" alt="Brandingo Strategic Design" className="absolute top-10 left-10 h-8" />
         <p className="absolute bottom-10 left-10 max-w-sm text-white/60">Content, leads and hiring — managed in one place.</p>
       </div>
       <div className="flex items-center justify-center bg-white px-4 py-16">
         <form onSubmit={submit} noValidate className="w-full max-w-sm">
-          <img src="/brand/vortexx-logo.png" alt="VORTEXX TECHNOLOGY" className="mb-12 h-8 lg:hidden" />
-          <span className="flex size-12 items-center justify-center rounded-full bg-lilac text-primary">
+          <img src="/brand/brandingo-logo.png" alt="Brandingo Strategic Design" className="mb-12 h-8 lg:hidden" />
+          <span className="flex size-12 items-center justify-center rounded-full bg-mist text-primary">
             <Lock className="size-5" />
           </span>
           <h1 className="mt-6 font-display text-3xl font-bold">Admin sign in</h1>

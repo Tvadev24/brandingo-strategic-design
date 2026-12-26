@@ -15,8 +15,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="VORTEXX TECHNOLOGY — Software, Web, Mobile, Cloud & AI Solutions"
-        description="VORTEXX TECHNOLOGY designs, builds and maintains websites, custom software, mobile apps, cloud platforms and AI solutions for growing businesses."
+        title="Brandingo Strategic Design — Software, Web, Mobile, Cloud & AI Solutions"
+        description="Brandingo Strategic Design designs, builds and maintains websites, custom software, mobile apps, cloud platforms and AI solutions for growing businesses."
       />
       <Hero />
       <Highlights />

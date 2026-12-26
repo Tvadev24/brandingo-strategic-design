@@ -59,7 +59,7 @@ function DailyBars({ title, data, field }: { title: string; data: Stats['daily']
             const y = H - (t / max) * H;
             return (
               <g key={t}>
-                <line x1={0} x2={plotW} y1={y} y2={y} stroke="#E7E6EF" strokeWidth={1} />
+                <line x1={0} x2={plotW} y1={y} y2={y} stroke="#dbe7ed" strokeWidth={1} />
                 <text x={W} y={y + 3} textAnchor="end" className="fill-muted text-[10px]">
                   {t}
                 </text>
@@ -72,7 +72,7 @@ function DailyBars({ title, data, field }: { title: string; data: Stats['daily']
             return (
               <g key={d.date} onMouseEnter={() => setHover(i)}>
                 <rect x={x} y={0} width={bw + gap} height={H} fill="transparent" />
-                {h > 0 && <path d={`M${x},${H} v${-Math.max(h - 4, 0)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 v${Math.max(h - 4, 0)} z`} fill="#1677FF" opacity={hover === null || hover === i ? 1 : 0.45} />}
+                {h > 0 && <path d={`M${x},${H} v${-Math.max(h - 4, 0)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 v${Math.max(h - 4, 0)} z`} fill="#0a6c96" opacity={hover === null || hover === i ? 1 : 0.45} />}
               </g>
             );
           })}
