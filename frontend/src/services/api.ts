@@ -1,3 +1,5 @@
+import { getFallbackGet } from '@/data/fallbackApi';
+
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
 
 export class ApiError extends Error {
@@ -38,7 +40,16 @@ async function request<T>(method: string, path: string, body?: Body, signal?: Ab
 }
 
 export const api = {
-  get: <T>(path: string, signal?: AbortSignal) => request<T>('GET', path, undefined, signal),
+  get: async <T>(path: string, signal?: AbortSignal): Promise<T> => {
+    try {
+      return await request<T>('GET', path, undefined, signal);
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') throw err;
+      const fallback = getFallbackGet<T>(path);
+      if (fallback !== undefined) return fallback;
+      throw err;
+    }
+  },
   post: <T>(path: string, body?: Body) => request<T>('POST', path, body),
   put: <T>(path: string, body?: Body) => request<T>('PUT', path, body),
   patch: <T>(path: string, body?: Body) => request<T>('PATCH', path, body),
